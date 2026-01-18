@@ -1,0 +1,193 @@
+/* MagicBento Component Styles */
+
+.bento-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.magic-bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(27, 36, 139, 0.9), rgba(231, 53, 75, 0.9));
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.magic-bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(27, 36, 139, 0.3);
+}
+
+.magic-bento-card--border-glow {
+  position: relative;
+}
+
+.magic-bento-card--border-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  padding: 2px;
+  background: radial-gradient(
+    circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(var(--glow-color, 27, 36, 139), calc(var(--glow-intensity, 0) * 0.8)),
+    transparent calc(var(--glow-radius, 300) * 0.5px)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: var(--glow-intensity, 0);
+  transition: opacity 0.3s ease;
+}
+
+.magic-bento-card__header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.magic-bento-card__label {
+  display: inline-block;
+  padding: 0.375rem 0.875rem;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.magic-bento-card:hover .magic-bento-card__label {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
+}
+
+.magic-bento-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.magic-bento-card--text-autohide .magic-bento-card__content {
+  opacity: 0;
+}
+
+.magic-bento-card--text-autohide:hover .magic-bento-card__content {
+  opacity: 1;
+}
+
+.magic-bento-card__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.magic-bento-card__description {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Particle animations */
+.particle-container {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.particle {
+  will-change: transform, opacity;
+}
+
+/* Global spotlight */
+.global-spotlight {
+  will-change: transform, opacity;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .magic-bento-card {
+    min-height: 180px;
+    padding: 1.25rem;
+  }
+
+  .magic-bento-card__title {
+    font-size: 1.25rem;
+  }
+
+  .magic-bento-card__description {
+    font-size: 0.8125rem;
+  }
+
+  .magic-bento-card--text-autohide .magic-bento-card__content {
+    opacity: 1;
+  }
+}
+
+/* RTL support */
+[dir="rtl"] .card-grid {
+  direction: rtl;
+}
+
+[dir="rtl"] .magic-bento-card__header {
+  justify-content: flex-start;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .magic-bento-card,
+  .magic-bento-card__label,
+  .magic-bento-card__content,
+  .particle,
+  .global-spotlight {
+    animation: none !important;
+    transition: none !important;
+  }
+}
